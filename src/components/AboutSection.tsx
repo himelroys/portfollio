@@ -17,8 +17,6 @@ export default function AboutSection() {
               <div className="wow animate__flipInY relative w-full aspect-[4/3] rounded-2xl overflow-hidden glow-gold bg-white" style={{ border: "2px solid rgba(245,166,35,0.25)" }} data-wow-delay="0.3s">
                 <Image src={`${basePath}/portfolio-2.jpg`} alt="Himel Roy at work" fill className="object-contain" />
               </div>
-              <div className="wow animate__zoomIn absolute -top-4 -right-4 w-40 h-40 bg-gold/10 rounded-2xl z-0" data-wow-delay="0.5s" />
-              <div className="wow animate__zoomIn absolute -bottom-4 -left-4 w-40 h-40 glass-strong rounded-2xl z-0" data-wow-delay="0.6s" />
               <div className="wow animate__fadeIn absolute -right-6 top-1/2 -translate-y-1/2">
                 <div className="text-xs text-gold/60 font-semibold tracking-widest whitespace-nowrap animate-pulse" style={{ writingMode: "vertical-rl" }}>
                   MARKETING • DESIGN • COPYWRITING • STRATEGY •
