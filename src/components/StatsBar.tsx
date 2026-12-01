@@ -3,65 +3,70 @@
 import { useEffect, useState, useRef } from "react";
 
 const stats = [
-  { value: 50, suffix: "+", label: "Clients", sublabel: "Managed" },
-  { value: 100, suffix: "+", label: "Projects", sublabel: "Delivered" },
-  { value: 3, suffix: "+", label: "Years", sublabel: "Experience" },
+  { value: 150, suffix: "+", label: "Clients", sublabel: "Managed" },
+  { value: 200, suffix: "+", label: "Projects", sublabel: "Delivered" },
+  { value: 4, suffix: "+", label: "Years", sublabel: "Experience" },
   { value: 20, prefix: "$ ", suffix: "k+", label: "Total Ad Spend", sublabel: "(Approx.)" },
 ];
 
 function AnimatedCounter({ value, prefix = "", suffix = "" }: { value: number; prefix?: string; suffix?: string }) {
-  const [count, setCount] = useState(value);
-  const [hasAnimated, setHasAnimated] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
+  const [count, setCount] = useState(0);
+  const hasAnimatedRef = useRef(false);
+  const sectionRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
-    // Observe the parent section (not the span inside the wow-hidden div)
-    const section = sectionRef.current;
-    if (!section) return;
+    const el = sectionRef.current;
+    if (!el) return;
 
-    const parentSection = section.closest("section");
+    let rafId = 0;
+    const animateCount = (target: number) => {
+      const duration = 2000;
+      let start: number | null = null;
+      setCount(0);
+
+      const step = (timestamp: number) => {
+        if (!start) start = timestamp;
+        const elapsed = timestamp - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const easeOut = 1 - Math.pow(1 - progress, 3);
+        setCount(Math.floor(easeOut * target));
+        if (progress < 1) {
+          rafId = requestAnimationFrame(step);
+        } else {
+          setCount(target);
+        }
+      };
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    const parentSection = el.closest("section");
     if (!parentSection) {
-      // No section found, just animate immediately
+      hasAnimatedRef.current = true;
       animateCount(value);
-      return;
+      return () => cancelAnimationFrame(rafId);
     }
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated) {
-          setHasAnimated(true);
+        if (entry.isIntersecting && !hasAnimatedRef.current) {
+          hasAnimatedRef.current = true;
           animateCount(value);
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.05 }
     );
 
     observer.observe(parentSection);
-    return () => observer.disconnect();
-  }, [value, hasAnimated]);
-
-  function animateCount(target: number) {
-    const duration = 2000;
-    let start: number | null = null;
-    setCount(0);
-
-    function step(timestamp: number) {
-      if (!start) start = timestamp;
-      const elapsed = timestamp - start;
-      const progress = Math.min(elapsed / duration, 1);
-      const easeOut = 1 - Math.pow(1 - progress, 3);
-      setCount(Math.floor(easeOut * target));
-      if (progress < 1) {
-        requestAnimationFrame(step);
-      }
-    }
-
-    requestAnimationFrame(step);
-  }
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(rafId);
+    };
+  }, [value]);
 
   return (
-    <span ref={sectionRef as React.RefObject<HTMLSpanElement>}>
+    <span ref={sectionRef}>
       {prefix}{count}{suffix}
     </span>
   );

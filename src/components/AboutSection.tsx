@@ -36,8 +36,8 @@ export default function AboutSection() {
             <p className="wow animate__fadeInRight text-light-gray text-base mb-4" data-wow-delay="0.3s">
               I&apos;m Himel Roy, a results-driven digital marketing professional
               specializing in AI-powered marketing strategies, creative design,
-              and conversion-focused copywriting. With 3+ years of experience,
-              I&apos;ve helped 50+ businesses across Bangladesh grow their online
+              and conversion-focused copywriting. With 4+ years of experience,
+              I&apos;ve helped 150+ businesses across Bangladesh grow their online
               presence and increase revenue.
             </p>
 
