@@ -83,11 +83,10 @@ export default function PortfolioSection() {
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
             {filteredProjects.map((project, index) => (
               <div key={project.title} className="wow animate__fadeInUp glass-card group relative rounded-2xl overflow-hidden" data-wow-delay={`${(index % 6) * 0.08}s`}>
-                <div className={`relative h-48 md:h-56 overflow-hidden ${!project.caseStudyUrl ? "cursor-pointer" : ""}`}
+                <div className={`relative aspect-square overflow-hidden bg-navy/40 ${!project.caseStudyUrl ? "cursor-pointer" : ""}`}
                   onClick={() => !project.caseStudyUrl && openModal(project.image, project.title)}>
-                  <Image src={img(project.image)} alt={project.title} fill className="object-cover transition-transform duration-500 group-hover:scale-110" />
+                  <Image src={img(project.image)} alt={project.title} fill className="object-contain transition-transform duration-500 group-hover:scale-105" />
                   <div className="absolute inset-0 bg-linear-to-t from-navy/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                  <span className="wow animate__bounceIn absolute top-3 left-3 px-2.5 py-0.5 glass-btn-primary text-xs font-semibold rounded-full" data-wow-delay={`${(index % 6) * 0.08 + 0.3}s`}>{project.category}</span>
                   {!project.caseStudyUrl && (
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                       <div className="w-12 h-12 glass-strong rounded-full flex items-center justify-center glow-gold"><ZoomIn size={20} className="text-gold icon-glow" /></div>
@@ -102,7 +101,10 @@ export default function PortfolioSection() {
                   )}
                 </div>
                 <div className="p-4">
-                  <h3 className="wow animate__fadeInLeft text-sm font-bold font-[family-name:var(--font-poppins)] mb-0.5 line-clamp-1" data-wow-delay={`${(index % 6) * 0.08 + 0.2}s`}>{project.title}</h3>
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <h3 className="wow animate__fadeInLeft text-sm font-bold font-[family-name:var(--font-poppins)] line-clamp-1" data-wow-delay={`${(index % 6) * 0.08 + 0.2}s`}>{project.title}</h3>
+                    <span className="shrink-0 px-2 py-0.5 glass-btn-primary text-[10px] font-semibold rounded-full">{project.category}</span>
+                  </div>
                   <p className="wow animate__fadeInRight text-gold text-xs font-medium" data-wow-delay={`${(index % 6) * 0.08 + 0.25}s`}>{project.stats}</p>
                 </div>
               </div>
