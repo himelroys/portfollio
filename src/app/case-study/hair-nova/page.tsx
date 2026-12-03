@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { basePath } from "@/lib/paths";
 import { MousePointer, Phone, TrendingUp, MapPin, DollarSign, ShoppingCart } from "lucide-react";
 
 const overallMetrics = [
@@ -102,7 +103,7 @@ export default function HairNovaCaseStudy() {
         className="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden border border-gold/20 mb-16"
       >
         <Image
-          src="/google-ads-2.png"
+          src={`${basePath}/google-ads-2.png`}
           alt="Hair Nova Google Ads Campaign"
           fill
           className="object-cover"
@@ -356,16 +357,16 @@ export default function HairNovaCaseStudy() {
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
           <div className="relative h-64 rounded-xl overflow-hidden border border-white/5">
-            <Image src="/google-ads-2.png" alt="Hair Nova Finchley Dashboard" fill className="object-cover" />
+            <Image src={`${basePath}/google-ads-2.png`} alt="Hair Nova Finchley Dashboard" fill className="object-cover" />
           </div>
           <div className="relative h-64 rounded-xl overflow-hidden border border-white/5">
-            <Image src="/google-ads-3.png" alt="Hair Nova Angel Dashboard" fill className="object-cover" />
+            <Image src={`${basePath}/google-ads-3.png`} alt="Hair Nova Angel Dashboard" fill className="object-cover" />
           </div>
           <div className="relative h-64 rounded-xl overflow-hidden border border-white/5">
-            <Image src="/google-ads-4.png" alt="Hair Nova Leicester Dashboard" fill className="object-cover" />
+            <Image src={`${basePath}/google-ads-4.png`} alt="Hair Nova Leicester Dashboard" fill className="object-cover" />
           </div>
           <div className="relative h-64 rounded-xl overflow-hidden border border-white/5">
-            <Image src="/google-ads-1.png" alt="Hair Nova Campaign Overview" fill className="object-cover" />
+            <Image src={`${basePath}/google-ads-1.png`} alt="Hair Nova Campaign Overview" fill className="object-cover" />
           </div>
         </div>
       </motion.section>

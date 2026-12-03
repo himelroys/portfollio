@@ -21,7 +21,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           <motion.a
             href="#hero"
-            className="text-xl font-bold font-[family-name:var(--font-poppins)] text-gold"
+            className="text-xl font-bold font-[family-name:var(--font-poppins)] text-gold text-glow"
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5 }}
@@ -46,7 +46,7 @@ export default function Navbar() {
             ))}
             <motion.a
               href="#contact"
-              className="px-5 py-2 bg-gold text-navy text-sm font-semibold rounded-full hover:bg-gold-light transition-colors duration-300"
+              className="px-5 py-2 bg-gold text-white text-sm font-semibold rounded-full hover:bg-gold-light transition-colors duration-300"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5, delay: 0.5 }}
@@ -60,7 +60,7 @@ export default function Navbar() {
             className="md:hidden text-white"
             onClick={() => setIsOpen(!isOpen)}
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            {isOpen ? <X size={24} className="icon-glow" /> : <Menu size={24} className="icon-glow" />}
           </button>
         </div>
       </div>
@@ -88,7 +88,7 @@ export default function Navbar() {
               ))}
               <a
                 href="#contact"
-                className="block text-center px-5 py-2 bg-gold text-navy font-semibold rounded-full mt-4"
+                className="block text-center px-5 py-2 bg-gold text-white font-semibold rounded-full mt-4"
                 onClick={() => setIsOpen(false)}
               >
                 Hire Me

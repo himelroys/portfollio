@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { basePath } from "@/lib/paths";
 import { Home, DollarSign, Users, Clock, TrendingUp, MessageCircle } from "lucide-react";
 
 const metrics = [
@@ -40,7 +41,7 @@ export default function NDLRealEstateCaseStudy() {
         className="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden border border-gold/20 mb-16"
       >
         <Image
-          src="/meta-ads-2.png"
+          src={`${basePath}/meta-ads-2.png`}
           alt="NDL Northern Heights Campaign"
           fill
           className="object-cover"

@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { basePath } from "@/lib/paths";
 import { TrendingUp, Target, DollarSign, MousePointer, ShoppingCart } from "lucide-react";
 
 const metrics = [
@@ -48,7 +49,7 @@ export default function GLHairGoogleAdsCaseStudy() {
         className="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden border border-gold/20 mb-16"
       >
         <Image
-          src="/google-ads-1.png"
+          src={`${basePath}/google-ads-1.png`}
           alt="GL Hair Google Ads Campaign"
           fill
           className="object-cover"
@@ -221,7 +222,7 @@ export default function GLHairGoogleAdsCaseStudy() {
           <div className="space-y-4">
             <div className="relative h-56 rounded-xl overflow-hidden border border-white/5">
               <Image
-                src="/google-ads-2.png"
+                src={`${basePath}/google-ads-2.png`}
                 alt="GL Hair Google Ads Dashboard"
                 fill
                 className="object-cover"
@@ -229,7 +230,7 @@ export default function GLHairGoogleAdsCaseStudy() {
             </div>
             <div className="relative h-56 rounded-xl overflow-hidden border border-white/5">
               <Image
-                src="/google-ads-3.png"
+                src={`${basePath}/google-ads-3.png`}
                 alt="GL Hair Campaign Performance"
                 fill
                 className="object-cover"

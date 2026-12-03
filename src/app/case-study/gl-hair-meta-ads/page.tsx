@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { basePath } from "@/lib/paths";
 import { Users, Eye, DollarSign, MessageSquare, TrendingUp } from "lucide-react";
 
 const metrics = [
@@ -71,7 +72,7 @@ export default function GLHairMetaAdsCaseStudy() {
         className="relative w-full h-80 sm:h-96 rounded-2xl overflow-hidden border border-gold/20 mb-16"
       >
         <Image
-          src="/meta-ads-1.png"
+          src={`${basePath}/meta-ads-1.png`}
           alt="GL Hair Meta Ads Campaign"
           fill
           className="object-cover"
